@@ -5613,7 +5613,7 @@ $('firstOk').onclick = async () => {
 };
 // Minhas | Geral no Histórico e no Dashboard (o visitante só tem o Geral).
 function vwSeg(box, onPick) {
-  if (!me) { const n = el('p', 'vw-note', 'Hunts públicas de todos · '), a = el('a', '', 'Entre'); a.href = '#entrar'; n.append(a, ' para ver as suas'); box.prepend(n); return; }
+  if (!me) { const n = el('p', 'vw-note'), t = el('span', '', 'Hunts públicas de todos · '), a = el('a', '', 'Entre'); a.href = '#entrar'; t.append(a, ' para ver as suas'); n.append(t); box.prepend(n); return; } // um span só: o .vw-note é flex e engoliria os espaços em volta do link
   const f = el('div', 'field per'), lid = `${box.id}-vw-l`, lab = el('span', 'lbl', 'Visão'), seg = el('div', 'seg');
   lab.id = lid; seg.setAttribute('role', 'radiogroup'); seg.setAttribute('aria-labelledby', lid);
   [['minhas', 'Minhas'], ['geral', 'Geral']].forEach(([v, t]) => {
