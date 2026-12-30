@@ -21,7 +21,7 @@ Hoje ele é voltado ao servidor **Rubinot** (mundo Dimensian, com hunts instanci
   - como chegar.
 
   As recomendações levam em conta o que o seu personagem já tem.
-- **Perfil:** seus personagens (vocação, level, skills, charms, inventário e aparência do boneco).
+- **Perfil:** seus personagens (vocação, level, skills, charms e inventário).
 - **Ferramentas:**
   - **Calculadora:** a chance de cair a task que você quer.
   - **Tier list:** as tasks que mais rendem, por criatura.
