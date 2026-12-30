@@ -1,0 +1,22 @@
+# systemd: mantém o Huntbook rodando no servidor e o religa se cair ou se o servidor reiniciar.
+# Instalado por servidor-setup.sh em /etc/systemd/system/huntbook.service
+[Unit]
+Description=Huntbook (site)
+After=network.target mysql.service
+Requires=mysql.service
+
+[Service]
+User=huntbook
+WorkingDirectory=/opt/huntbook
+ExecStart=/opt/huntbook/BountyTaskRubinot
+EnvironmentFile=/etc/huntbook.env
+Environment=ASPNETCORE_ENVIRONMENT=Production
+Restart=always
+RestartSec=5
+# o app só escuta em localhost:5080; quem fala com a internet é o nginx
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/opt/huntbook/data
+
+[Install]
+WantedBy=multi-user.target

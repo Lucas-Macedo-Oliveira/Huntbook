@@ -1,0 +1,2 @@
+Sprites da Roda do Destino do client do Tibia, baixados de https://static.intibia.com/p/6d56b525b9a6/wheel/tt/ em 29/12/2026 com autorização do usuário.
+O ícone de cada fatia (data/intibia/roda-icones.txt) foi lido do canvas do planner do intibia e casado com estas folhas.

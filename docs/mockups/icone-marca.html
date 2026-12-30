@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Huntbook: ideias de marca</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:32px;background:#000;color:#ededed;font:14px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+article{background:#0a0a0a;border:1px solid #1f1f1f;border-radius:10px;padding:20px}
+h2{font-size:16px;margin:0 0 2px}p{margin:0 0 16px;color:#a1a1a1;min-height:63px}
+svg{display:block;flex:none}
+.big{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.big div{display:grid;gap:10px}
+.t{display:grid;place-items:center;border-radius:22%;aspect-ratio:1}
+.t svg{width:72%;height:72%}
+.r{background:#cf2329;color:#fff}.k{background:#111;color:#fff;box-shadow:inset 0 0 0 1px #2a2a2a}.w{background:#fff;color:#111}
+.row{display:flex;align-items:center;gap:14px;margin-top:16px;padding-top:16px;border-top:1px solid #1f1f1f}
+.row .t{flex:none}.name{font-size:20px;font-weight:600;letter-spacing:-.01em;margin-right:auto}
+</style></head><body><main id="m"></main>
+<script>
+// cada marca usa currentColor: uma cor só, sobre fundo chapado
+const line = (d, w) => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="butt" stroke-linejoin="miter"/>`;
+const fill = d => `<path d="${d}" fill="currentColor" fill-rule="evenodd"/>`;
+const rot = (s, n) => Array.from({length:n}, (_, i) => `<g transform="rotate(${360/n*i} 32 32)">${s}</g>`).join('');
+const marcas = [
+ ['1. Trilha H', 'Duas peças iguais que se encaixam formando um H. O vão entre elas é a rota da hunt, que entra por cima e sai por baixo.',
+  fill('M8 6H20V19H39V29.5H20V58H8ZM56 58H44V45H25V34.5H44V6H56Z')],
+ ['2. H-marcador', 'Um bloco sólido com dois cortes forma o H. O corte de cima é a fita de um livro: Hunt e book na mesma forma.',
+  fill('M15 6H25V30L32 23.5L39 30V6H49A8 8 0 0 1 57 14V50A8 8 0 0 1 49 58H39V42H25V58H15A8 8 0 0 1 7 50V14A8 8 0 0 1 15 6Z')],
+ ['3. Selo H', 'Um círculo cheio com dois cortes. Vira H, e os cortes lembram uma mira.',
+  fill('M26 4.6A28 28 0 0 0 26 59.4V38H38V59.4A28 28 0 0 0 38 4.6V26H26Z')],
+ ['4. Nó', 'Três braços iguais girando em volta do centro. Não tem letra, é só símbolo, na lógica do ChatGPT.',
+  rot(line('M32 32V6L54.5 19V35', 7), 3)],
+ ['5. Páginas', 'Três páginas empilhadas em V: livro aberto e também divisa de patente, de quem sobe de nível.',
+  fill([3, 20, 37].map(y => `M6 ${y}L32 ${y+14}L58 ${y}V${y+11}L32 ${y+25}L6 ${y+11}Z`).join(''))],
+ ['6. Hexa H', 'Hexágono cheio com o H aberto em dois cortes. É a mais próxima do TibiaRoute.',
+  fill('M26 6.5L8 17V47L26 57.5V41L32 37.5L38 41V57.5L56 47V17L38 6.5V23L32 26.5L26 23Z')],
+];
+const tile = (c, s, px) => `<div class="t ${c}"${px ? ` style="width:${px}px"` : ''}><svg viewBox="0 0 64 64" aria-hidden="true">${s}</svg></div>`;
+m.innerHTML = marcas.map(([n, d, s]) => `<article><h2>${n}</h2><p>${d}</p>
+<div class="big">${tile('r', s)}<div>${tile('k', s)}${tile('w', s)}</div></div>
+<div class="row">${tile('r', s, 32)}<span class="name">Huntbook</span>${tile('r', s, 48)}${tile('r', s, 24)}${tile('r', s, 16)}</div></article>`).join('');
+</script></body></html>

@@ -1,0 +1,39 @@
+# build
+bin/
+obj/
+publish/
+
+# dados locais: senha do banco (data/mysql.conn), chaves de login (data/keys), hunts e personagens reais, fontes brutas da mineração
+data/
+
+# cópias de segurança e programas baixados (não são código do projeto)
+versoes/
+tools/cloudflared/
+tools/ngrok/
+
+# configuração local do Claude Code
+.claude/
+
+# validador da mineração: ferramenta só do dono (o servidor já esconde, aqui também não vai)
+wwwroot/validar*
+
+# dados tratados e scripts de coleta/julgamento: privados (pedidos pelo contato do README)
+wwwroot/*.json
+wwwroot/img/cena/
+tools/guia-dados.py
+tools/intibia-dados.py
+tools/minerados-dados.py
+tools/rtc-dados.py
+tools/cena-dados.py
+tools/outfits-build.py
+tools/atualizar-itens.ps1
+docs/tarefa-mineracao-dados.md
+docs/mineracao-no-site-ux.md
+docs/intibia-relatorio.md
+docs/rtc-relatorio.md
+docs/rtc-mapa.md
+docs/guia-build-estudo.md
+docs/estatisticas-01-dados.md
+docs/amostra-party-hunt-rubinot.txt
+FATOS-RUBINOT.md
+BASE-TIBIA.md

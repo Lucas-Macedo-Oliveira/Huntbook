@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · Bounty Task Rubinot (mockup)</title>
+<!-- Mockup estático da expansao-02-ux.md §5. Dados fictícios. O app real desenha o SVG em JS com a largura medida. -->
+<style>
+:root {
+  --bg:#000; --surface:#0a0a0a; --surface-2:#141414; --line:#1f1f1f; --line-strong:#606060;
+  --text-1:#ededed; --text-2:#a1a1a1; --text-3:#8a8a8a; --accent:#cf2329; --danger:#f28b82;
+  --r-sm:6px; --ease:cubic-bezier(.2,0,0,1);
+}
+* { box-sizing:border-box; }
+body { margin:0; font:14px/1.5 "Segoe UI", system-ui, sans-serif; background:var(--bg); color:var(--text-1); font-variant-numeric:tabular-nums; }
+.wrap { max-width:1200px; margin:0 auto; padding:0 24px; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+
+/* header */
+header.top { display:flex; align-items:stretch; height:64px; margin-bottom:24px; border-bottom:1px solid var(--line); }
+.brand { display:flex; align-items:center; gap:12px; }
+.logo { width:32px; height:32px; border-radius:6px; background:#2a2a2a; display:grid; place-items:center; }
+h1 { font-size:20px; font-weight:600; letter-spacing:-.01em; margin:0; line-height:1.2; }
+.sub { font-size:12px; color:var(--text-3); margin:2px 0 0; }
+.nav { display:flex; margin-left:40px; }
+.nav a { display:flex; align-items:center; padding:0 16px; color:var(--text-2); font-weight:600; text-decoration:none; border-bottom:2px solid transparent; margin-bottom:-1px; }
+.nav a:hover { color:var(--text-1); }
+.nav a[aria-current=page] { color:var(--text-1); border-bottom-color:var(--accent); }
+
+/* filtros */
+.filters { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; margin-bottom:16px; }
+.field { display:flex; flex-direction:column; width:180px; }
+.lbl { font-size:12px; color:var(--text-2); margin-bottom:4px; }
+select { background:var(--bg); color:inherit; font:inherit; border:1px solid var(--line-strong); border-radius:var(--r-sm); height:36px; padding:0 8px; }
+.seg { display:inline-flex; }
+.seg label { cursor:pointer; }
+.seg input { position:absolute; opacity:0; }
+.seg span { display:inline-flex; white-space:nowrap; align-items:center; height:36px; padding:0 14px; border:1px solid var(--line-strong); color:var(--text-2); margin-left:-1px; }
+.seg label:first-child span { border-radius:var(--r-sm) 0 0 var(--r-sm); margin-left:0; }
+.seg label:last-child span { border-radius:0 var(--r-sm) var(--r-sm) 0; }
+.seg input:checked + span { background:var(--surface-2); color:var(--text-1); border-color:var(--accent); position:relative; z-index:1; }
+.seg.sm span { height:28px; padding:0 10px; font-size:12px; }
+.segwrap { display:flex; align-items:center; gap:8px; margin-left:auto; }
+.segwrap .lbl { margin:0; }
+
+/* dashboard */
+.dash { display:grid; gap:16px; padding-bottom:64px; }
+.dcard { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px 24px; min-width:0; }
+.dhead { display:flex; align-items:baseline; gap:12px; margin-bottom:16px; flex-wrap:wrap; }
+.dhead h2 { font-size:15px; font-weight:600; margin:0; }
+.meta { font-size:12px; color:var(--text-3); }
+.hint { font-size:12px; color:var(--text-3); margin:12px 0 0; }
+
+.kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+.kpi .k { font-size:12px; color:var(--text-2); letter-spacing:.02em; }
+.kpi .v { white-space:nowrap; font-size:32px; font-weight:600; letter-spacing:-.02em; line-height:1.1; margin:8px 0 6px; }
+.kpi .s { font-size:12px; color:var(--text-3); }
+.kpi { animation:rise 240ms var(--ease) both; }
+.kpi:nth-child(2) { animation-delay:40ms; } .kpi:nth-child(3) { animation-delay:80ms; } .kpi:nth-child(4) { animation-delay:120ms; }
+@keyframes rise { from { opacity:0; transform:translateY(4px); } }
+
+.dash-row { display:grid; grid-template-columns:7fr 5fr; gap:16px; }
+
+/* gráfico */
+.chart { position:relative; }
+.chart svg { display:block; width:100%; height:auto; overflow:visible; }
+.chart .grid line { stroke:var(--line); }
+.chart text { font-size:11px; fill:var(--text-3); }
+.chart .area { fill:url(#g); animation:fade 400ms 600ms var(--ease) both; }
+.chart .line { fill:none; stroke:var(--text-1); stroke-width:1.5; stroke-linejoin:round; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:0; animation:draw 600ms var(--ease) both; }
+.chart .avg { stroke:var(--text-3); stroke-dasharray:3 4; }
+.chart .pt { fill:var(--bg); stroke:var(--text-1); stroke-width:1.5; animation:fade 200ms 500ms both; }
+.chart .pt.last { fill:var(--text-1); }
+.chart .guide { stroke:var(--line-strong); }
+.chart .pt.on { fill:var(--text-1); }
+@keyframes draw { from { stroke-dashoffset:1; } }
+@keyframes fade { from { opacity:0; } }
+.tip { position:absolute; transform:translate(-50%, calc(-100% - 12px)); background:var(--surface-2); border:1px solid var(--line-strong); border-radius:8px; padding:8px 12px; font-size:12px; white-space:nowrap; box-shadow:0 8px 24px rgba(0,0,0,.5); pointer-events:none; }
+.tip .a { color:var(--text-2); }
+.tip .b { color:var(--text-3); }
+.tip .b strong { font-size:14px; font-weight:600; color:var(--text-1); }
+
+/* barras */
+.bars { display:grid; gap:2px; }
+.bar { display:block; width:100%; background:none; border:0; color:inherit; font:inherit; text-align:left; padding:8px 10px; border-radius:8px; cursor:pointer; }
+.bar:hover, .bar:focus-visible { background:var(--surface-2); outline:none; }
+.bar .l1 { display:flex; align-items:baseline; gap:8px; font-size:13px; }
+.bar .rk { width:16px; font-size:12px; color:var(--text-3); flex-shrink:0; }
+.bar .nm { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bar .nm span { color:var(--text-3); }
+.bar .val { margin-left:auto; font-weight:600; }
+.bt { height:6px; border-radius:3px; margin:6px 0 0 24px; background:var(--line-strong); transform-origin:left; animation:grow 400ms var(--ease) both; }
+.bar:first-child .bt { background:var(--text-2); }
+.bar:hover .bt { background:var(--text-2); }
+@keyframes grow { from { transform:scaleX(0); } }
+
+/* tabela */
+.scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th, td { padding:0 10px; border-bottom:1px solid var(--line); white-space:nowrap; text-align:left; }
+th { height:40px; font-size:12px; font-weight:500; color:var(--text-3); }
+th.hi { color:var(--text-1); }
+td { height:60px; color:var(--text-2); }
+td .t { color:var(--text-1); }
+td .d { font-size:12px; color:var(--text-3); margin-top:2px; }
+.num { text-align:right; }
+td.num .t { font-weight:600; }
+.mbar { display:block; height:4px; max-width:96px; margin:6px 0 0 auto; border-radius:2px; background:var(--line-strong); transform-origin:right; animation:grow 400ms var(--ease) both; }
+.tag { font-size:11px; border:1px solid var(--line-strong); color:var(--text-2); border-radius:999px; padding:0 6px; margin-left:8px; }
+td .tag { margin-left:0; }
+.tag.hi { color:var(--text-1); border-color:var(--text-2); }
+.tag.lo { color:var(--text-3); border-color:var(--line); }
+details { margin-top:12px; }
+summary { cursor:pointer; color:var(--text-2); font-size:13px; min-height:32px; display:flex; align-items:center; }
+
+@media (max-width:959px) { .kpis { grid-template-columns:1fr 1fr; } .dash-row { grid-template-columns:1fr; } }
+@media (max-width:639px) {
+  .wrap { padding:0 16px; }
+  header.top { height:auto; flex-wrap:wrap; }
+  .brand { height:56px; }
+  .nav { flex-basis:100%; margin:0 -16px; overflow-x:auto; scrollbar-width:none; }
+  .nav a { flex:1; justify-content:center; height:44px; padding:0 8px; white-space:nowrap; }
+  .dcard { padding:16px; }
+  .kpi .v { font-size:24px; }
+  .field { flex:1 1 140px; width:auto; }
+  .filters .field:has(.seg) { flex-basis:100%; } .filters .seg { display:flex; } .filters .seg label { flex:1; } .filters .seg span { width:100%; justify-content:center; }
+  .segwrap { margin-left:0; flex-basis:100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><rect x="2" y="10" width="3" height="6" fill="#cf2329"/><rect x="7.5" y="6" width="3" height="10" fill="#cf2329"/><rect x="13" y="2" width="3" height="14" fill="#cf2329"/></svg></div>
+    <div><h1>Bounty Task Rubinot</h1><p class="sub">Dimensian · Rubinot</p></div>
+  </div>
+  <nav class="nav" aria-label="Seções">
+    <a href="#hunt">Nova hunt</a><a href="#historico">Histórico</a><a href="#dashboard" aria-current="page">Dashboard</a><a href="#loot">Loot Split</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="dash" aria-labelledby="t-dash">
+    <h2 class="sr-only" id="t-dash">Dashboard</h2>
+
+    <div class="filters">
+      <div class="field"><label class="lbl" for="fp">Personagem</label><select id="fp"><option>Dimensian</option><option>Todos</option></select></div>
+      <div class="field" style="width:auto"><span class="lbl" id="l-per">Período</span>
+        <div class="seg" role="radiogroup" aria-labelledby="l-per">
+          <label><input type="radio" name="per"><span>7 dias</span></label><label><input type="radio" name="per" checked><span>30 dias</span></label><label><input type="radio" name="per"><span>90 dias</span></label><label><input type="radio" name="per"><span>Tudo</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="dcard kpi"><div class="k">Raw XP/h</div><div class="v">2,5 mi</div><div class="s">média de 12 hunts</div></div>
+      <div class="dcard kpi"><div class="k">Balance/h</div><div class="v">310 mil</div><div class="s">total 3,0 mi</div></div>
+      <div class="dcard kpi"><div class="k">Horas caçadas</div><div class="v">9h40</div><div class="s">48 min por hunt</div></div>
+      <div class="dcard kpi"><div class="k">Hunts</div><div class="v">12</div><div class="s">3.204 abates</div></div>
+    </div>
+
+    <div class="dash-row">
+      <div class="dcard">
+        <div class="dhead"><h2>Raw XP/h por hunt</h2><span class="meta">últimas 30 hunts</span></div>
+        <div class="chart">
+          <svg viewBox="0 0 640 240" role="img" aria-label="Raw XP/h de 12 hunts, de 01/12 a 28/12. Média 2,5 mi. Melhor: 4,2 mi em 28/12, Lion Hydra.">
+            <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ededed" stop-opacity=".10"/><stop offset="1" stop-color="#ededed" stop-opacity="0"/></linearGradient></defs>
+            <g class="grid"><line x1="48" x2="628" y1="16" y2="16"/><line x1="48" x2="628" y1="81.3" y2="81.3"/><line x1="48" x2="628" y1="146.7" y2="146.7"/><line x1="48" x2="628" y1="212" y2="212"/></g>
+            <g text-anchor="end"><text x="40" y="20">4,5 mi</text><text x="40" y="85">3 mi</text><text x="40" y="150">1,5 mi</text><text x="40" y="216">0</text></g>
+            <g><text x="48" y="234">01/12</text><text x="338" y="234" text-anchor="middle">14/12</text><text x="628" y="234" text-anchor="end">28/12</text></g>
+            <path class="area" d="M48 142.3 L100.7 129.2 L153.5 138 L206.2 111.8 L258.9 124.9 L311.6 98.8 L364.4 116.2 L417.1 85.7 L469.8 103.1 L522.5 63.9 L575.3 77 L628 29.1 L628 212 L48 212 Z"/>
+            <line class="avg" x1="48" x2="628" y1="101.8" y2="101.8"/>
+            <text x="628" y="95.8" text-anchor="end">média 2,5 mi</text>
+            <line class="guide" x1="522.5" x2="522.5" y1="16" y2="212"/>
+            <path class="line" pathLength="1" d="M48 142.3 L100.7 129.2 L153.5 138 L206.2 111.8 L258.9 124.9 L311.6 98.8 L364.4 116.2 L417.1 85.7 L469.8 103.1 L522.5 63.9 L575.3 77 L628 29.1"/>
+            <g>
+              <circle class="pt" r="3" cx="48" cy="142.3"/><circle class="pt" r="3" cx="100.7" cy="129.2"/><circle class="pt" r="3" cx="153.5" cy="138"/><circle class="pt" r="3" cx="206.2" cy="111.8"/><circle class="pt" r="3" cx="258.9" cy="124.9"/><circle class="pt" r="3" cx="311.6" cy="98.8"/><circle class="pt" r="3" cx="364.4" cy="116.2"/><circle class="pt" r="3" cx="417.1" cy="85.7"/><circle class="pt" r="3" cx="469.8" cy="103.1"/><circle class="pt on" r="5" cx="522.5" cy="63.9"/><circle class="pt" r="3" cx="575.3" cy="77"/><circle class="pt last" r="3" cx="628" cy="29.1"/>
+            </g>
+          </svg>
+          <!-- estado de hover mostrado parado no 10º ponto -->
+          <div class="tip" style="left:81.6%; top:26.6%"><div class="a">Lion Hydra · 26/12</div><div class="b"><strong>3,4 mi</strong> Raw XP/h · 0h45</div></div>
+        </div>
+      </div>
+
+      <div class="dcard">
+        <div class="dhead"><h2>Melhores hunts</h2>
+          <div class="segwrap"><div class="seg sm" role="radiogroup" aria-label="Métrica">
+            <label><input type="radio" name="bm" checked><span>XP</span></label><label><input type="radio" name="bm"><span>Lucro</span></label><label><input type="radio" name="bm"><span>Pontos</span></label>
+          </div></div>
+        </div>
+        <div class="bars">
+          <button class="bar" type="button"><div class="l1"><span class="rk">1</span><span class="nm">Lion Hydra<span> · 28/12 · 0h30</span></span><span class="val">4,2 mi</span></div><div class="bt" style="width:calc(100% - 24px)"></div></button>
+          <button class="bar" type="button"><div class="l1"><span class="rk">2</span><span class="nm">Lion Hydra<span> · 26/12 · 0h45</span></span><span class="val">3,4 mi</span></div><div class="bt" style="width:calc((100% - 24px) * .81); animation-delay:40ms"></div></button>
+          <button class="bar" type="button"><div class="l1"><span class="rk">3</span><span class="nm">Lion Hydra <span class="tag">Elite</span><span> · 27/12 · 1h02</span></span><span class="val">3,1 mi</span></div><div class="bt" style="width:calc((100% - 24px) * .74); animation-delay:80ms"></div></button>
+          <button class="bar" type="button"><div class="l1"><span class="rk">4</span><span class="nm">Bluebeak<span> · 20/12 · 0h50</span></span><span class="val">2,9 mi</span></div><div class="bt" style="width:calc((100% - 24px) * .69); animation-delay:120ms"></div></button>
+          <button class="bar" type="button"><div class="l1"><span class="rk">5</span><span class="nm">Bluebeak<span> · 17/12 · 1h10</span></span><span class="val">2,6 mi</span></div><div class="bt" style="width:calc((100% - 24px) * .62); animation-delay:160ms"></div></button>
+        </div>
+        <p class="hint">Hunts com menos de 15 min ficam de fora.</p>
+      </div>
+    </div>
+
+    <div class="dcard">
+      <div class="dhead"><h2>Tarefas recomendadas</h2><span class="meta">todo o histórico de Dimensian</span>
+        <div class="segwrap"><span class="lbl" id="l-pri">Priorizar</span><div class="seg sm" role="radiogroup" aria-labelledby="l-pri">
+          <label><input type="radio" name="pri" checked><span>XP</span></label><label><input type="radio" name="pri"><span>Lucro</span></label><label><input type="radio" name="pri"><span>Pontos</span></label>
+        </div></div>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Criatura</th><th class="num hi">Raw XP/h</th><th class="num">Balance/h</th><th class="num">Pontos/h</th><th class="num">Abates/h</th><th>Confiança</th></tr></thead>
+          <tbody>
+            <tr><td><div class="t">Lion Hydra <span class="tag">Elite</span></div><div class="d">2 hunts · 1h10 · lvl 508–512 · última 27/12</div></td>
+              <td class="num" title="2,8–3,3 mi"><div class="t">3,1 mi</div><span class="mbar" style="width:96px"></span></td>
+              <td class="num"><div class="t">210 mil</div><div class="d">180–240 mil</div></td><td class="num"><div class="t">92</div><div class="d">80–104</div></td><td class="num">590</td><td><span class="tag">Média</span></td></tr>
+            <tr><td><div class="t">Lion Hydra</div><div class="d">6 hunts · 4h20 · lvl 498–512 · última 28/12</div></td>
+              <td class="num" title="2,2–4,2 mi"><div class="t">2,9 mi</div><span class="mbar" style="width:90px"></span></td>
+              <td class="num"><div class="t">280 mil</div><div class="d">190–410 mil</div></td><td class="num"><div class="t">61</div><div class="d">44–84</div></td><td class="num">640</td><td><span class="tag hi">Alta</span></td></tr>
+            <tr><td><div class="t">Bluebeak</div><div class="d">3 hunts · 1h50 · lvl 501–510 · última 24/12</div></td>
+              <td class="num" title="1,7–2,6 mi"><div class="t">2,1 mi</div><span class="mbar" style="width:65px"></span></td>
+              <td class="num"><div class="t">340 mil</div><div class="d">300–390 mil</div></td><td class="num"><div class="t">48</div><div class="d">41–55</div></td><td class="num">720</td><td><span class="tag">Média</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details><summary>Pouca amostra (1)</summary>
+        <div class="scroll"><table><tbody>
+          <tr><td><div class="t" style="color:var(--text-2)">Cobra Assassin</div><div class="d">1 hunt · 0h40 · lvl 512 · última 22/12</div></td><td class="num">1,9 mi</td><td class="num">150 mil</td><td class="num">—</td><td class="num">510</td><td><span class="tag lo">Baixa</span></td></tr>
+        </tbody></table></div>
+      </details>
+      <p class="hint">Baseado só nas suas hunts salvas. Level, party e instância mudam o resultado.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>
